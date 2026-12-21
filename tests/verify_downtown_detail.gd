@@ -1,7 +1,7 @@
 extends "res://tests/verify_city_art_transfer.gd"
 ## Check the new public spaces against the actual city and its static collision.
 func run() -> void:
-	var city: Node3D = load("res://scenes/hartford_district.tscn").instantiate()
+	var city: Node3D = load("res://scenes/revved_city.tscn").instantiate()
 	city.set_meta("offline_build",true); root.add_child(city)
 	var before := collision_snapshot(city)
 	var roads: Array = [city.map_roads.duplicate(true),city.highway_roads.duplicate(true),city.ramp_roads.duplicate(true)]

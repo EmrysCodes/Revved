@@ -1,6 +1,6 @@
 extends "res://tests/verify_hartford_driving.gd"
 func _run() -> void:
-	var city: Node3D=load("res://scenes/hartford_district.tscn").instantiate()
+	var city: Node3D=load("res://scenes/revved_city.tscn").instantiate()
 	root.add_child(city)
 	var car: CharacterBody3D=city.get_node("VehicleSpawn/PlayerCar")
 	car.set_physics_process(false)

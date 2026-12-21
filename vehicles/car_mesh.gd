@@ -6,6 +6,7 @@ static func paint_material(color: Color, metallic: float = 0.62, roughness: floa
 	mat.albedo_color = color
 	mat.metallic = metallic
 	mat.roughness = roughness
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_DISABLED
 	mat.resource_name = "Car"
 	return mat
 
@@ -18,10 +19,9 @@ static func solid(color: Color, metallic: float = 0.15, roughness: float = 0.55)
 
 static func glass() -> StandardMaterial3D:
 	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.08, 0.14, 0.2, 0.72)
-	mat.metallic = 0.35
-	mat.roughness = 0.08
-	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.albedo_color = Color(0.05, 0.08, 0.12, 1.0)
+	mat.metallic = 0.55
+	mat.roughness = 0.12
 	return mat
 
 static func lamp(color: Color, energy: float = 2.4) -> StandardMaterial3D:
@@ -58,10 +58,11 @@ static func loft(stations: Array, material: Material) -> ArrayMesh:
 		var b: PackedVector3Array = _ring(stations[i + 1])
 		for k in range(a.size()):
 			var n := (k + 1) % a.size()
-			_tri(tool, a[k], b[k], b[n])
-			_tri(tool, a[k], b[n], a[n])
-	_cap(tool, _ring(stations[0]), true)
-	_cap(tool, _ring(stations[stations.size() - 1]), false)
+			# Godot front faces are clockwise. Reverse the loft so the shell is solid from outside.
+			_tri(tool, a[k], b[n], b[k])
+			_tri(tool, a[k], a[n], b[n])
+	_cap(tool, _ring(stations[0]), false)
+	_cap(tool, _ring(stations[stations.size() - 1]), true)
 	return mesh_from(tool, material)
 
 static func _ring(station: Dictionary) -> PackedVector3Array:

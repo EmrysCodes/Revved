@@ -3,7 +3,7 @@ const PILOT = preload("res://racing/route_pilot.gd")
 func _initialize() -> void: call_deferred("run")
 func run() -> void:
 	root.get_node("StreetProfile").launch_mode="free"
-	var city: Node3D=load("res://scenes/hartford_district.tscn").instantiate()
+	var city: Node3D=load("res://scenes/revved_city.tscn").instantiate()
 	city.set_meta("disable_population",true);root.add_child(city)
 	for i in range(12):await physics_frame
 	var data: Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://racing/capital_run_route.json"))

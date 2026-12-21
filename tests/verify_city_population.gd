@@ -5,7 +5,7 @@ func check(value:bool,message:String) -> void:
 func _initialize() -> void:call_deferred("run")
 func run() -> void:
 	root.get_node("StreetProfile").launch_mode="free"
-	var city:Node3D=load("res://scenes/hartford_district.tscn").instantiate();root.add_child(city)
+	var city:Node3D=load("res://scenes/revved_city.tscn").instantiate();root.add_child(city)
 	for i in range(16):await physics_frame
 	city.car.set_physics_process(false)
 	var fleet:Node3D=city.get_node("CityTraffic")

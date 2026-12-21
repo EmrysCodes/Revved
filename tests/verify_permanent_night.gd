@@ -12,7 +12,7 @@ func run() -> void:
 		check(scene.get_node("Moonlight").light_energy < 0.5, title+": no daytime sun")
 		scene.free()
 	root.get_node("StreetProfile").launch_mode = "free"
-	var city: Node3D = load("res://scenes/hartford_district.tscn").instantiate()
+	var city: Node3D = load("res://scenes/revved_city.tscn").instantiate()
 	city.set_meta("disable_population", true)
 	root.add_child(city)
 	for i in range(18): await physics_frame

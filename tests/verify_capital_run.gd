@@ -19,7 +19,7 @@ func cross_gate(driver: CharacterBody3D,gate: int,reverse:=false,height:=0.1) ->
 	driver.global_position=point+normal
 	event.call("_check_driver",driver,STEP)
 func _run() -> void:
-	city=load("res://scenes/hartford_district.tscn").instantiate();root.add_child(city)
+	city=load("res://scenes/revved_city.tscn").instantiate();root.add_child(city)
 	for i in range(12): await physics_frame
 	car=city.car;car.set_physics_process(false)
 	event=city.get_node("CityRace")

@@ -10,7 +10,7 @@ func run() -> void:
 	var profile=root.get_node("StreetProfile")
 	root.get_node("GameSettings").set_vehicle(0,false);root.get_node("GameSettings").set_performance(0,0,0,false)
 	profile.launch_mode="single";profile.selected_event="capital_run"
-	var city:Node3D=load("res://scenes/hartford_district.tscn").instantiate()
+	var city:Node3D=load("res://scenes/revved_city.tscn").instantiate()
 	city.set_meta("offline_build",true);city.set_meta("disable_population",true);root.add_child(city)
 	for i in range(14):await physics_frame
 	var car:CharacterBody3D=city.car;car.set_physics_process(false)

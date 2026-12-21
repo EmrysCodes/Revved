@@ -4,7 +4,7 @@ const STEP:=1.0/60.0
 func _initialize() -> void:
 	call_deferred("_run")
 func _run() -> void:
-	var city: Node3D=load("res://scenes/hartford_district.tscn").instantiate();root.add_child(city)
+	var city: Node3D=load("res://scenes/revved_city.tscn").instantiate();root.add_child(city)
 	for i in range(12): await physics_frame
 	var car: CharacterBody3D=city.car;car.set_physics_process(false)
 	var event: Node=city.get_node("CityRace")

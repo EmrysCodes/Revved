@@ -32,7 +32,7 @@ func run() -> void:
 	check(is_equal_approx(db_to_linear(AudioServer.get_bus_volume_db(0)),0.45),"Audio bus follows master volume")
 	profile.master_volume=old_volume;profile.apply_display()
 	menu.queue_free();await process_frame
-	var city: Node3D=load("res://scenes/hartford_district.tscn").instantiate();root.add_child(city)
+	var city: Node3D=load("res://scenes/revved_city.tscn").instantiate();root.add_child(city)
 	for i in range(12): await physics_frame
 	var life:=city.get_node("CityLife")
 	var counts: Dictionary=life.get_meta("counts")

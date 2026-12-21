@@ -180,7 +180,7 @@ func _add_lamps(body: Node3D) -> void:
 		body.add_child(tail)
 
 func _place_wheels() -> void:
-	var track := float(_spec.width) * 0.5 + 0.02
+	var track := float(_spec.width) * 0.5 - 0.02
 	var axle := float(_spec.wheelbase) * 0.5
 	var radius := float(_spec.radius)
 	$FrontLeft.position = Vector3(-track, radius, -axle)
@@ -195,12 +195,13 @@ func _place_wheels() -> void:
 		var model := MeshInstance3D.new()
 		model.name = "Model"
 		model.mesh = wheel_mesh
-		model.rotation.z = PI * 0.5
+		# Wheel mesh axle is local Z. Yaw 90 degrees puts the axle on X, across the car.
+		model.rotation.y = PI * 0.5
 		spin.add_child(model)
 		var rim := MeshInstance3D.new()
 		rim.name = "Rim"
 		rim.mesh = MESH.box(Vector3(radius * 1.15, radius * 1.15, 0.05), MESH.solid(Color(0.75, 0.77, 0.8), 0.9, 0.2))
-		rim.rotation.z = PI * 0.5
+		rim.rotation.y = PI * 0.5
 		spin.add_child(rim)
 	_hood_and_bumper_offsets()
 

@@ -4,7 +4,7 @@ func _initialize()->void:call_deferred("run")
 func check(value:bool,message:String)->void:
 	if not value:failed=true;push_error(message)
 func run()->void:
-	var city: Node3D=load("res://scenes/hartford_district.tscn").instantiate();city.set_meta("disable_population",true);root.add_child(city)
+	var city: Node3D=load("res://scenes/revved_city.tscn").instantiate();city.set_meta("disable_population",true);root.add_child(city)
 	for i in range(8):await physics_frame
 	check(city.get_meta("continuous_street_count",0)==222,"Every ground street joins the continuous surface")
 	var art: Node3D=city.get_node("ModernCityArt/CityArchitecture")

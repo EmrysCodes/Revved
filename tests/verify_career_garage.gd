@@ -8,7 +8,7 @@ func run() -> void:
 	profile.path="res://tests/garage-career.tmp";settings.settings_path="res://tests/garage-settings.tmp"
 	profile.driver_created=true;profile.launch_mode="free";profile.credits=1300;profile.purchased_tiers.assign([0,0,0])
 	settings.set_performance(0,0,0)
-	var city:Node3D=load("res://scenes/hartford_district.tscn").instantiate();city.set_meta("disable_population",true);root.add_child(city)
+	var city:Node3D=load("res://scenes/revved_city.tscn").instantiate();city.set_meta("disable_population",true);root.add_child(city)
 	for i in range(14):await physics_frame
 	city.car.set_physics_process(false)
 	profile.launch_mode="garage"

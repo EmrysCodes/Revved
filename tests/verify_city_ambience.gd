@@ -3,7 +3,7 @@ func _initialize() -> void: call_deferred("run")
 func check(value: bool,message: String) -> void:
 	if not value: push_error(message);quit(1);assert(value,message)
 func run() -> void:
-	var city: Node3D=load("res://scenes/hartford_district.tscn").instantiate();root.add_child(city)
+	var city: Node3D=load("res://scenes/revved_city.tscn").instantiate();root.add_child(city)
 	for i in range(12): await physics_frame
 	var ambience: Node3D=city.get_node("CityAmbience")
 	check(ambience.beds.size()==5 and ambience.crowds.size()==2,"Five ambience beds and two spatial crowd emitters")

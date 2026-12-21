@@ -1,5 +1,5 @@
 extends Control
-const CITY := "res://scenes/hartford_district.tscn"
+const CITY := "res://scenes/revved_city.tscn"
 const TIPS := ["The handbrake helps rotate the car into a slide.","The minimap follows nearby streets. Street Legacy has the full event map.","Garage brands trade strengths within the same upgrade level.","Drag the car in the garage to rotate it. Scroll to zoom."]
 var progress: ProgressBar
 var status: Label

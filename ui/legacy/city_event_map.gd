@@ -15,9 +15,9 @@ var chapter_filter:=-1
 var route_cache:Dictionary={}
 var water_rings:Array=[]
 var water_polygons:Array[Dictionary]=[]
-var map_size:=Vector2(4600,4000)
-var map_center:=Vector2(0,0)
-var center:=Vector2(-200,80)
+var map_size:=Vector2(1800,1100)
+var map_center:=Vector2(280,0)
+var center:=Vector2(-80,40)
 func _ready() -> void:
 	clip_contents=true;mouse_default_cursor_shape=Control.CURSOR_DRAG
 	var data:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://ui/legacy/city_map.json"))
@@ -74,8 +74,8 @@ func refresh() -> void:
 func reset_view() -> void:
 	zoom=1;center=map_center;pan=Vector2.ZERO;chapter_filter=-1;refresh()
 func focus_chapter(chapter:int) -> void:
-	chapter_filter=chapter;zoom=1.35 if chapter==0 else 1.8;pan=Vector2.ZERO
-	center=Vector2(-400,150) if chapter==0 else Vector2(1430,300);refresh()
+	chapter_filter=chapter;zoom=1.2 if chapter==0 else 1.45;pan=Vector2.ZERO
+	center=Vector2(-100,0) if chapter==0 else Vector2(800,0);refresh()
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO,size),Color("0c202b"))
 	for x in range(0,int(size.x),55):draw_line(Vector2(x,0),Vector2(x,size.y),Color("17313c"))

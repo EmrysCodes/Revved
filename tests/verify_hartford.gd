@@ -2,7 +2,7 @@ extends SceneTree
 func _initialize() -> void:
 	call_deferred("_run")
 func _run() -> void:
-	var city: Node3D=load("res://scenes/hartford_district.tscn").instantiate()
+	var city: Node3D=load("res://scenes/revved_city.tscn").instantiate()
 	root.add_child(city)
 	for frame in range(10):
 		await physics_frame

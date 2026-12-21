@@ -1,6 +1,6 @@
 # REVVED
 
-REVVED is a single-player arcade street racer built in Godot 4.7. This alpha uses the Hartford-inspired city: downtown, the river, and the eastside.
+REVVED is a single-player arcade street racer built in Godot 4.7. The live map is a rebuilt Hartford-inspired city: a downtown street grid, a river bridge, and an eastside district.
 
 ## Play
 
@@ -18,4 +18,4 @@ Stock pace is tuned for city streets. Rival pace follows the player's current ca
 
 ## World
 
-Free Roam, races, and the career garage load `scenes/hartford_district.tscn`. World Workshop opens the handbuilt starter scene.
+Free Roam, races, and the career garage load `scenes/revved_city.tscn`. World Workshop opens the handbuilt starter scene.

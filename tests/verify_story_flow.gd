@@ -13,7 +13,7 @@ func wait_scene(expected:String)->void:
 		await process_frame
 	await frames(8)
 func wait_race()->Node:
-	await wait_scene("HartfordDistrict")
+	await wait_scene("RevvedCity")
 	var began:=Time.get_ticks_msec()
 	while current_scene.get_node_or_null("CityRace")==null:
 		if Time.get_ticks_msec()-began>120000:push_error("Race did not appear");quit(1);return null
