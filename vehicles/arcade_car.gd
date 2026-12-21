@@ -4,15 +4,15 @@ extends CharacterBody3D
 signal reset_to_spawn
 
 @export_group("Power and braking")
-@export var top_speed: float = 69.3
-@export var reverse_speed: float = 9.0
-@export var acceleration: float = 7.0
-@export var braking: float = 10.5
+@export var top_speed: float = 52.0
+@export var reverse_speed: float = 8.0
+@export var acceleration: float = 8.2
+@export var braking: float = 12.0
 @export var rolling_drag: float = 1.0
 ## Arcade approximation of gearing/drag: acceleration falls with road speed.
-@export var power_falloff_speed: float = 27.0
-@export var steering_speed_reference: float = 32.0
-@export var cornering_acceleration: float = 38.0
+@export var power_falloff_speed: float = 24.0
+@export var steering_speed_reference: float = 28.0
+@export var cornering_acceleration: float = 32.0
 @export var handbrake_drag: float = 5.5
 
 @export_group("Steering and grip")

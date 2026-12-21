@@ -78,7 +78,7 @@ func _text(words: String,p: Vector3,yaw: float,width: float,color := Color("e4da
 
 func _surface(rect: Rect2,path: String,height: float) -> void:
 	var surface := SurfaceTool.new(); surface.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var mat: Material = load(path); surface.set_material(mat)
+	var mat: Material = load(path) if ResourceLoader.exists(path) else material(Color("3a4146")); surface.set_material(mat)
 	var a := at(rect.position,height); var b := at(rect.position+Vector2(rect.size.x,0),height)
 	var c := at(rect.end,height); var d := at(rect.position+Vector2(0,rect.size.y),height)
 	for p: Vector3 in [a,c,b,a,d,c]: surface.set_uv(Vector2(p.x,p.z)); surface.add_vertex(p)
@@ -102,9 +102,8 @@ func _parking_court(center: Vector2) -> void:
 	_text("P",at(center+Vector2(22,6.93),2.6),PI,0.65)
 	_text("PUBLIC\nPARKING",at(center+Vector2(22,6.93),2.0),PI,0.85)
 	for i in range(6):
-		var catalog := preload("res://vehicles/vehicle_catalog.gd")
-		var id: int = [2,4,8,2,4,8][i]
-		var parked: Node3D = load(catalog.path_for(id)).instantiate()
+		var parked: Node3D = load("res://vehicles/revved_visual.tscn").instantiate()
+		parked.vehicle_override = i % 4
 		parked.name = "ParkedVehicle%02d"%i; parked.position = at(Vector2(-247.5+[0,2,5,8,11,14][i]*3,-190),0.04)
 		parked.rotation.y = PI if i%2==0 else 0
 		parked.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF; add_child(parked)

@@ -181,12 +181,11 @@ func hills() -> void:
 func traffic() -> void:
 	for i in range(9):
 		var z := 18.0-i*26.0
-		var path := "res://assets/licensed/arcade_cars/ready/Car_%d.scn" % (1+i%10)
-		if not ResourceLoader.exists(path): path = "res://vehicles/s64_compact_visual.tscn"
-		var car: Node3D = load(path).instantiate()
+		var car: Node3D = load("res://vehicles/revved_visual.tscn").instantiate()
+		car.vehicle_override = i % 4
 		car.position = Vector3(road_x(z)+(4.5 if i%2 == 0 else -4.5),height(z)+0.15,z)
 		car.rotation.y = PI if i%2 == 0 else 0.0; add_child(car)
-	var player: Node3D = load("res://vehicles/s64_compact_visual.tscn").instantiate()
+	var player: Node3D = load("res://vehicles/revved_visual.tscn").instantiate()
 	player.position = Vector3(3.7,0.18,24); add_child(player)
 	preload("res://world/night_lighting.gd").headlights(player)
 

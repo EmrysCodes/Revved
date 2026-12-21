@@ -18,14 +18,17 @@ func _ready() -> void:
 	$PauseMenu.process_mode=Node.PROCESS_MODE_DISABLED
 	_camera.current=false
 	top_speed=cruise_speed;acceleration=7.5;braking=11.5;road_grip=11
-	for mesh: MeshInstance3D in _car_model.get_node("Body").get_children():
-		for surface in range(mesh.mesh.get_surface_count()):
-			var source: Material=mesh.mesh.surface_get_material(surface)
-			mesh.set_surface_override_material(surface,null)
-			if source is StandardMaterial3D and source.resource_name=="Car":
-				var paint: StandardMaterial3D=source.duplicate()
-				paint.albedo_color=rival_color
-				mesh.set_surface_override_material(surface,paint)
+	if _car_model.has_method("apply_rival_color"):
+		_car_model.apply_rival_color(rival_color)
+	else:
+		for mesh: MeshInstance3D in _car_model.find_children("*","MeshInstance3D",true,false):
+			if mesh.mesh==null:continue
+			for surface in range(mesh.mesh.get_surface_count()):
+				var source: Material=mesh.mesh.surface_get_material(surface)
+				if source is StandardMaterial3D and source.resource_name=="Car":
+					var paint: StandardMaterial3D=source.duplicate()
+					paint.albedo_color=rival_color
+					mesh.set_surface_override_material(surface,paint)
 func _unhandled_key_input(_input: InputEvent) -> void:
 	pass
 func _process(_delta: float) -> void:

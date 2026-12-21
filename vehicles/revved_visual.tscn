@@ -1,0 +1,22 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://vehicles/revved_visual.gd" id="1_script"]
+
+[node name="RevvedVisual" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="FrontLeft" type="Node3D" parent="."]
+
+[node name="Spin" type="Node3D" parent="FrontLeft"]
+
+[node name="FrontRight" type="Node3D" parent="."]
+
+[node name="Spin" type="Node3D" parent="FrontRight"]
+
+[node name="RearLeft" type="Node3D" parent="."]
+
+[node name="Spin" type="Node3D" parent="RearLeft"]
+
+[node name="RearRight" type="Node3D" parent="."]
+
+[node name="Spin" type="Node3D" parent="RearRight"]

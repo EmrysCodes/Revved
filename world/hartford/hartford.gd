@@ -11,20 +11,24 @@ func _ready() -> void:
 		add_child(load("res://world/eastside/frontage.tscn").instantiate())
 	if preload("res://world/hartford/modern_art.gd").available():
 		var modern := Node3D.new(); modern.set_script(load("res://world/hartford/modern_art.gd")); add_child(modern)
-	if ResourceLoader.exists("res://world/hartford/continuous_streets.scn"):
-		add_child(load("res://world/hartford/continuous_streets.scn").instantiate())
-	if ResourceLoader.exists("res://world/hartford/city_streetwall.scn"):
-		add_child(load("res://world/hartford/city_streetwall.scn").instantiate())
+	_add_optional_scene("res://world/hartford/continuous_streets.scn")
+	_add_optional_scene("res://world/hartford/city_streetwall.scn")
 	var detail := Node3D.new(); detail.set_script(load("res://world/hartford/downtown_detail.gd")); add_child(detail)
 	call_deferred("_add_city_life")
 	call_deferred("_add_ambience")
 	call_deferred("_add_population")
 	if FileAccess.file_exists("res://racing/capital_run_route.json"):
 		call_deferred("_add_city_race")
+func _add_optional_scene(path: String) -> void:
+	if not ResourceLoader.exists(path):
+		return
+	var packed: PackedScene = load(path)
+	if packed:
+		add_child(packed.instantiate())
 func _add_city_race() -> void:
 	if get_node_or_null("CityRace")==null:
 		add_child(load("res://racing/capital_run.tscn").instantiate())
-		if StreetProfile.launch_mode in ["single","career"]:
+		if StreetProfile.launch_mode in ["single","career","series"]:
 			get_node("CityRace").start_race()
 		elif StreetProfile.launch_mode=="garage":
 			car.get_node("PauseMenu").open_menu()

@@ -28,7 +28,7 @@ func _ready()->void:
 	description=note
 	var filters:=HFlowContainer.new();column.add_child(filters)
 	district=OptionButton.new();filters.add_child(district)
-	for value in ["ALL DISTRICTS","PLATTSBURGH","CHAMPLAIN COAST"]:district.add_item(value)
+	for value in ["ALL DISTRICTS","DOWNTOWN","EASTSIDE"]:district.add_item(value)
 	discipline=OptionButton.new();filters.add_child(discipline)
 	for value in ["ALL DISCIPLINES","Street sprint","Circuit","Time attack","Crew duel","District final"]:discipline.add_item(value)
 	for choice in [district,discipline]:choice.clip_text=true;choice.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS;choice.custom_minimum_size.y=44;choice.size_flags_horizontal=Control.SIZE_EXPAND_FILL;choice.item_selected.connect(func(_i):refresh())

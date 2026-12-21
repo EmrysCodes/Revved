@@ -116,12 +116,17 @@ func start_race(retry:=false) -> void:
 		rival.set_script(RIVAL_SCRIPT)
 		rival.name=names[i];rival.event=self;rival.rival_name=names[i];rival.rival_color=colors[i]
 		rival.is_player=false
-		rival.get_node("Visuals/S64Compact").vehicle_override=1+(i+definition_chapter()*4)%10 if preload("res://vehicles/vehicle_catalog.gd").available(1) else 0
-		rival.cruise_speed=30.0+float(preload("res://core/career_catalog.gd").event(event_id).tier)*3+float(i)
+		rival.get_node("Visuals/S64Compact").vehicle_override=(i+definition_chapter())%preload("res://vehicles/vehicle_catalog.gd").count()
+		var tier:=float(preload("res://core/career_catalog.gd").event(event_id).tier)
+		rival.cruise_speed=player.top_speed*(0.84+tier*0.025)+float(i)*0.35
+		rival.acceleration=player.acceleration*(0.94+tier*0.015)
+		rival.braking=player.braking
+		rival.road_grip=player.road_grip
 		rival.lane_offset=([.65,-.65,0.0] if route_version>=100 else [2.2,-2.2,0.0])[i]
 		rival.collision_layer=2;rival.collision_mask=7
 		rival.align_to_slopes=true;rival.floor_snap_length=0.6;rival.floor_constant_speed=true
 		add_child(rival);opponents.append(rival)
+		rival.top_speed=rival.cruise_speed
 		place_car(rival,[2,4,6][i],rival.lane_offset)
 		_register(rival)
 	player.get_node("CameraArm/FollowCamera").current=true

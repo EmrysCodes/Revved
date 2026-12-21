@@ -8,12 +8,11 @@ func _initialize() -> void:
 	call_deferred("run")
 func run() -> void:
 	var profile=root.get_node("StreetProfile")
-	root.get_node("GameSettings").set_vehicle(5,false);root.get_node("GameSettings").set_performance(0,0,0,false)
+	root.get_node("GameSettings").set_vehicle(0,false);root.get_node("GameSettings").set_performance(0,0,0,false)
 	profile.launch_mode="single";profile.selected_event="capital_run"
-	var city:Node3D=load("res://world/handbuilt/plattsburgh_region.scn").instantiate()
+	var city:Node3D=load("res://scenes/hartford_district.tscn").instantiate()
 	city.set_meta("offline_build",true);city.set_meta("disable_population",true);root.add_child(city)
 	for i in range(14):await physics_frame
-	for agent:CharacterBody3D in city.get_node("CoastLife").agents:agent.set_physics_process(false);agent.collision_layer=0;agent.hide()
 	var car:CharacterBody3D=city.car;car.set_physics_process(false)
 	for definition:Dictionary in C.EVENTS:
 		if not OS.get_cmdline_user_args().is_empty():

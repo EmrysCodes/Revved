@@ -4,19 +4,17 @@
 [ext_resource type="Script" uid="uid://qxbap1pywvgp" path="res://world/workshop/road.gd" id="2_aoywa"]
 [ext_resource type="Shader" uid="uid://bfyc4g5lc6o7c" path="res://world/hartford/city_facade.gdshader" id="3_ty2co"]
 [ext_resource type="Texture2D" uid="uid://c2dvjno8vyd1r" path="res://assets/city/quaternius_downtown/textures/T_RedBrick_BaseColor.png" id="4_j4hsd"]
-[ext_resource type="Texture2D" uid="uid://buysujdhjh2d8" path="res://assets/licensed/modern_city_architecture/textures/be70ae8da00dc946afb2.png" id="5_o1yxp"]
-[ext_resource type="Texture2D" uid="uid://bu3sgmo6urpxh" path="res://assets/licensed/modern_city_architecture/textures/4c97c035bc5075fc55ab.png" id="6_pxg4o"]
-[ext_resource type="ArrayMesh" path="res://assets/licensed/modern_city_architecture/tree_ash_near.res" id="7_mcj55"]
-[ext_resource type="ArrayMesh" path="res://assets/licensed/modern_city_architecture/tree_linden_near.res" id="8_u7xld"]
-[ext_resource type="Texture2D" uid="uid://b4ugvvhw5n0vr" path="res://assets/licensed/arcade_cars/Car_2_0.png" id="9_ko7lj"]
-[ext_resource type="Texture2D" uid="uid://bhmyqq5om7ono" path="res://assets/licensed/arcade_cars/Car_2_2.png" id="10_bi2hg"]
-[ext_resource type="Texture2D" uid="uid://cpdyg4d56gon" path="res://assets/licensed/arcade_cars/Car_2_4.png" id="11_djhce"]
-[ext_resource type="Texture2D" uid="uid://fowgs8w5hemp" path="res://assets/licensed/arcade_cars/Car_2_5.png" id="12_v0d0k"]
-[ext_resource type="Texture2D" uid="uid://bv55lgvr3vdjk" path="res://assets/licensed/arcade_cars/Car_2_7.png" id="13_gp3sp"]
-[ext_resource type="Texture2D" uid="uid://keopk7uu87tf" path="res://assets/licensed/arcade_cars/Car_2_8.png" id="14_toq30"]
-[ext_resource type="Texture2D" uid="uid://bxs8303d8exl7" path="res://assets/licensed/arcade_cars/Car_2_9.png" id="15_puqsf"]
-[ext_resource type="Texture2D" uid="uid://bx14quuc1dp4x" path="res://assets/licensed/arcade_cars/Car_2_10.png" id="16_fpvkj"]
-[ext_resource type="Texture2D" uid="uid://d3erac2im4yp4" path="res://assets/licensed/modern_city_architecture/grass_albedo.jpg" id="17_nuf53"]
+[ext_resource type="Texture2D" uid="uid://buysujdhjh2d8" path="res://assets/city/quaternius_downtown/textures/T_RedBrick_BaseColor.png" id="5_o1yxp"]
+[ext_resource type="Texture2D" uid="uid://bu3sgmo6urpxh" path="res://assets/city/quaternius_downtown/textures/T_Concrete_BaseColor.png" id="6_pxg4o"]
+[ext_resource type="Texture2D" uid="uid://b4ugvvhw5n0vr" path="res://assets/city/quaternius_downtown/textures/T_MetalConcrete_BaseColor.png" id="9_ko7lj"]
+[ext_resource type="Texture2D" uid="uid://bhmyqq5om7ono" path="res://assets/city/quaternius_downtown/textures/T_MetalConcrete_BaseColor.png" id="10_bi2hg"]
+[ext_resource type="Texture2D" uid="uid://cpdyg4d56gon" path="res://assets/city/quaternius_downtown/textures/T_MetalConcrete_BaseColor.png" id="11_djhce"]
+[ext_resource type="Texture2D" uid="uid://fowgs8w5hemp" path="res://assets/city/quaternius_downtown/textures/T_MetalConcrete_BaseColor.png" id="12_v0d0k"]
+[ext_resource type="Texture2D" uid="uid://bv55lgvr3vdjk" path="res://assets/city/quaternius_downtown/textures/T_MetalConcrete_BaseColor.png" id="13_gp3sp"]
+[ext_resource type="Texture2D" uid="uid://keopk7uu87tf" path="res://assets/city/quaternius_downtown/textures/T_MetalConcrete_BaseColor.png" id="14_toq30"]
+[ext_resource type="Texture2D" uid="uid://bxs8303d8exl7" path="res://assets/city/quaternius_downtown/textures/T_MetalConcrete_BaseColor.png" id="15_puqsf"]
+[ext_resource type="Texture2D" uid="uid://bx14quuc1dp4x" path="res://assets/city/quaternius_downtown/textures/T_MetalConcrete_BaseColor.png" id="16_fpvkj"]
+[ext_resource type="Texture2D" uid="uid://d3erac2im4yp4" path="res://assets/city/quaternius_downtown/textures/T_Dirt_BaseColor.png" id="17_nuf53"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_owi44"]
 render_priority = 0
@@ -26,6 +24,14 @@ shader_parameter/wall_color = Color(0.5019608, 0.32941177, 0.27058825, 1)
 shader_parameter/family = 0
 shader_parameter/bay_width = 2.8
 shader_parameter/floor_height = 3.3
+
+[sub_resource type="SphereMesh" id="WorkshopTreeAsh"]
+radius = 2.1
+height = 4.2
+
+[sub_resource type="SphereMesh" id="WorkshopTreeLinden"]
+radius = 2.4
+height = 4.6
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_piy2i"]
 _surfaces = [{
@@ -1362,7 +1368,7 @@ metadata/workshop_asset = "tree_ash"
 
 [node name="@MeshInstance3D@21" type="MeshInstance3D" parent="Props/TreeAsh" unique_id=1196240087]
 transform = Transform3D(0.55822736, 0, 0, 0, 0.55822736, 0, 0, 0, 0.55822736, 0, 0, 0)
-mesh = ExtResource("7_mcj55")
+mesh = SubResource("WorkshopTreeAsh")
 
 [node name="Solid" type="StaticBody3D" parent="Props/TreeAsh" unique_id=1039922969]
 
@@ -1377,7 +1383,7 @@ metadata/workshop_asset = "tree_linden"
 
 [node name="@MeshInstance3D@23" type="MeshInstance3D" parent="Props/TreeLinden" unique_id=1435323677]
 transform = Transform3D(0.621404, 0, 0, 0, 0.621404, 0, 0, 0, 0.621404, 0, 0, 0)
-mesh = ExtResource("8_u7xld")
+mesh = SubResource("WorkshopTreeLinden")
 
 [node name="Solid" type="StaticBody3D" parent="Props/TreeLinden" unique_id=1362108533]
 

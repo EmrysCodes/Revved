@@ -70,8 +70,12 @@ static func create(id:String,solid:=true)->Node3D:
 		bounds=Vector3(.22,.9,.22);_box(root,Vector3(0,.45,0),bounds,Color("4c5b63"))
 	elif id.begins_with("junction"):
 		bounds=Vector3(28,.1,28)
-		var road_material:Material=load("res://assets/licensed/modern_city_architecture/road.tres").duplicate()
-		road_material.roughness=.92;road_material.metallic_texture=null;road_material.roughness_texture=null
+		var road_material:Material
+		if ResourceLoader.exists("res://assets/licensed/modern_city_architecture/road.tres"):
+			road_material=load("res://assets/licensed/modern_city_architecture/road.tres").duplicate()
+			road_material.roughness=.92;road_material.metallic_texture=null;road_material.roughness_texture=null
+		else:
+			road_material=StandardMaterial3D.new();road_material.albedo_color=Color("252d32");road_material.roughness=.92
 		var patch:=_box(root,Vector3(0,-.025,0),Vector3(28,.05,28),Color("252d32"));patch.mesh.material=road_material
 		for offset:Vector3 in [Vector3(-14,0,0),Vector3(14,0,0),Vector3(0,0,-14),Vector3(0,0,14)]:
 			if id=="junction_t" and offset.z<0:continue

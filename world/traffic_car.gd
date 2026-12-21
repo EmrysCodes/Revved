@@ -20,13 +20,13 @@ func _ready() -> void:
 	collision_layer=4;collision_mask=7
 	var shape:=BoxShape3D.new();shape.size=Vector3(1.8,1.28,4.2)
 	var collision:=CollisionShape3D.new();collision.shape=shape;collision.position.y=.76;add_child(collision)
-	var labels:=["sedan","suv","taxi","van","hatchback-sports","delivery","sedan-sports"]
-	model=load("res://assets/traffic/kenney/"+labels[serial%labels.size()]+".glb").instantiate();add_child(model)
-	model.rotation.y=PI;model.scale=Vector3.ONE*1.3
-	shape.size=Vector3(1.9,1.5,[3.4,3.6,3.65,3.65,3.4,4.3,3.5][serial%labels.size()]);collision.position.y=.85
-	for child:Node3D in model.get_children():
-		if str(child.name).begins_with("wheel"):wheels.append(child)
-		if child is GeometryInstance3D:child.visibility_range_end=380
+	model=load("res://vehicles/revved_visual.tscn").instantiate()
+	model.vehicle_override=serial%4
+	add_child(model)
+	model.rotation.y=PI
+	shape.size=Vector3(1.9,1.4,4.2);collision.position.y=.75
+	for child:Node3D in model.find_children("*","Node3D",true,false):
+		if str(child.name)=="Spin":wheels.append(child)
 	var point:=sample(along);global_position=point[0];rotation.y=atan2(-point[1].x,-point[1].z)
 	initialized=true
 func sample(value:float) -> Array:

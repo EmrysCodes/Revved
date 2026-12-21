@@ -38,7 +38,7 @@ func _ready() -> void:
 	content=VBoxContainer.new();scroll.add_child(content);content.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	content.add_theme_constant_override("separation",8)
 	feedback=Label.new();layout.add_child(feedback);feedback.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	feedback.text="LAST LIGHT / v0.8.0 / SINGLE PLAYER"
+	feedback.text="HARTFORD ALPHA / v0.9.0 / SINGLE PLAYER"
 	home()
 	layout_menu()
 	if StreetProfile.return_to_legacy:
@@ -118,7 +118,7 @@ func series_results()->void:
 	StreetProfile.series_report=""
 	button("RACE ANOTHER SERIES",challenge_series);back()
 func handbuilt_city()->void:
-	var path:String=ProjectSettings.get_setting("revved/world_workshop/active_scene","res://world/handbuilt/plattsburgh_region.scn")
+	var path:String=ProjectSettings.get_setting("revved/world_workshop/active_scene","res://world/handbuilt/workshop_starter.tscn")
 	if not ResourceLoader.exists(path):feedback.text="The handbuilt world could not be found. Choose a saved scene in World Workshop.";return
 	StreetProfile.launch_mode="builder";get_tree().paused=false
 	var result:=get_tree().change_scene_to_file(path)
@@ -191,12 +191,10 @@ func save_display() -> void:
 func credits() -> void:
 	clear("CREDITS & CONTROLS","REVVED • An arcade street racing game in development.")
 	label("W / arrows: accelerate • S: brake / reverse\nA / D: steer • Shift: brake • Space: handbrake\nE: enter nearby race • R: recover / reset\nEsc: pause • Q: leave active race",21)
-	label("City architecture: Quaternius Downtown City MegaKit Standard (CC0). S64 Compact vehicle: IceMaan (CC0). Hartford-inspired layout is an authored approximation. Full asset license files are included in the project.",17)
-	label("Traffic vehicles: Kenney Car Kit (CC0). Animated pedestrians: Quaternius Ultimate Modular Men (CC0). Arcade cars: Store InvoGames (Fab Standard License). Sources and license files are included with the project.",16)
+	label("City architecture: Quaternius Downtown City MegaKit Standard (CC0). Hartford-inspired layout is an authored approximation. Full asset license files are included in the project.",17)
+	label("Cars, body kits, wheels and traffic vehicles are original REVVED models. Animated pedestrians: Quaternius Ultimate Modular Men (CC0).",16)
 	label("Vehicle audio: Kenney Starter Kit Racing (CC0). Tire skid: Landeplage (CC0). REVVED supplies gearing, pitch, slip and impact mixing. github.com/KenneyNL/Starter-Kit-Racing",16)
-	label("City architecture and street surfaces: Modern City Environment — OTOY360studios, Fab Standard license. Reusable building models, distance proxies, revised lighting and local car material overrides. Licensed source files remain private.",16)
 	label("Ambience: Free City & Nature Sounds — Gregor Quendel / Cinematic Sound Design, CC BY 4.0. Excerpts looped, gain-adjusted; race crowd downmixed to mono.\nSource: fab.com/listings/15f8225f-057b-4536-af62-7a43ec328632\nLicense: creativecommons.org/licenses/by/4.0/",16)
-	label("Plattsburgh / Valcour geography: NYS ITS Geospatial Services — NYS Streets, Building Footprints and Hydrography. Terrain: USGS 3DEP. Land cover inferred from USDA / USGS NAIP. Architecture, property details, planting, signs and bridge structures are approximations. Sources: gis.ny.gov / nationalmap.gov",16)
 	label("LAST LIGHT: original REVVED screenplay. Dialogue: offline Windows synthetic voice, with rate variation; a prototype performance, not recorded actors. Character images use the existing driver portrait library.",16)
 	label("Last Light menu score: original procedural synthesis made for REVVED. No third-party music samples.",16)
 	back()
@@ -219,7 +217,7 @@ func showroom() -> void:
 	environment.environment.ambient_light_energy=0.7
 	var light:=DirectionalLight3D.new();world.add_child(light);light.rotation_degrees=Vector3(-35,-35,0);light.light_energy=1.4;light.light_color=Color("ffe1b8")
 	var rim:=OmniLight3D.new();world.add_child(rim);rim.position=Vector3(-3,3,-3);rim.light_color=Color("ffc668");rim.light_energy=3;rim.omni_range=12
-	preview_car=load("res://vehicles/s64_compact_visual.tscn").instantiate();world.add_child(preview_car);preview_car.rotation.y=-0.35
+	preview_car=load("res://vehicles/revved_visual.tscn").instantiate();world.add_child(preview_car);preview_car.rotation.y=-0.35
 	var platform:=MeshInstance3D.new();world.add_child(platform)
 	var disk:=CylinderMesh.new();disk.top_radius=3.5;disk.bottom_radius=3.6;disk.height=0.2;disk.radial_segments=64
 	var mat:=StandardMaterial3D.new();mat.albedo_color=Color("1b2e39");mat.metallic=0.3;mat.roughness=0.5

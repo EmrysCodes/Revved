@@ -3,7 +3,7 @@ extends EditorPlugin
 const CATALOG=preload("res://world/workshop/catalog.gd")
 const FACTORY=preload("res://world/workshop/world_factory.gd")
 const ROAD=preload("res://world/workshop/road.gd")
-const STARTER:="res://world/handbuilt/plattsburgh_region.scn"
+const STARTER:="res://world/handbuilt/workshop_starter.tscn"
 enum Mode { SELECT, PLACE, ROAD, START, ERASE }
 var dock:VBoxContainer
 var road_gizmo:EditorNode3DGizmoPlugin

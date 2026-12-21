@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="REVVED"
-config/version="0.8.0-last-light"
+config/version="0.9.0-alpha"
 run/main_scene="res://ui/front_end/main_menu.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
@@ -49,4 +49,4 @@ anti_aliasing/quality/use_taa.mobile=false
 
 [revved]
 
-world_workshop/active_scene="res://world/handbuilt/plattsburgh_region.scn"
+world_workshop/active_scene="res://world/handbuilt/workshop_starter.tscn"

@@ -39,13 +39,13 @@ func _ready() -> void:
 	var hood_label:=Label.new();hood_label.name="HoodLabel";hood_label.text="Hood";get_node(ROWS).add_child(hood_label)
 	get_node(ROWS).move_child(hood_label,4)
 	var hood:=OptionButton.new();hood.name="Hood";get_node(ROWS).add_child(hood);get_node(ROWS).move_child(hood,5)
-	for title in ["Original hood","Stock replacement","Vented hood"]:hood.add_item(title)
+	for title in preload("res://vehicles/vehicle_catalog.gd").HOODS:hood.add_item(title)
 	hood.item_selected.connect(func(index):_show_save_result(GameSettings.set_hood(index)))
 	var heading:=Label.new();heading.text="CURRENT CAR";get_node(ROWS).add_child(heading);get_node(ROWS).move_child(heading,0)
 	_vehicle_selector=OptionButton.new();_vehicle_selector.custom_minimum_size.y=44
 	get_node(ROWS).add_child(_vehicle_selector);get_node(ROWS).move_child(_vehicle_selector,1)
 	var catalog=preload("res://vehicles/vehicle_catalog.gd")
-	for id in range(12):
+	for id in range(preload("res://vehicles/vehicle_catalog.gd").count()):
 		_vehicle_selector.add_item(catalog.title(id),id)
 		_vehicle_selector.set_item_disabled(id,not catalog.available(id))
 	_vehicle_selector.item_selected.connect(func(index):
@@ -65,7 +65,7 @@ func _ready() -> void:
 		for title in GameSettings.BRAND_NAMES[index]:
 			selector.add_item(title)
 		selector.item_selected.connect(_on_brand_choice)
-	for title in ["Multi-spoke", "Sport spokes", "Deep dish", "Classic spokes"]:
+	for title in preload("res://vehicles/vehicle_catalog.gd").WHEELS:
 		_wheels.add_item(title)
 	for title in ["None", "Street wing", "Competition wing"]:
 		get_node(ROWS + "/Spoiler").add_item(title)
@@ -73,7 +73,7 @@ func _ready() -> void:
 		get_node(ROWS + "/SpoilerFinish").add_item(title)
 	get_node(ROWS + "/Spoiler").item_selected.connect(_on_spoiler_choice)
 	get_node(ROWS + "/SpoilerFinish").item_selected.connect(_on_spoiler_choice)
-	for title in preload("res://vehicles/s64_compact_visual.gd").PAINT_NAMES:
+	for title in preload("res://vehicles/vehicle_catalog.gd").PAINT_NAMES:
 		_paint.add_item(title)
 	for title in ["None", "Twin hood stripes", "Side flash"]:
 		_vinyl.add_item(title)
@@ -149,21 +149,14 @@ func _show_section(section: int) -> void:
 			var control=get_node(ROWS+"/"+key)
 			if control is OptionButton: control.disabled=not custom
 	_paint.disabled=not preload("res://vehicles/vehicle_catalog.gd").paint_customization(GameSettings.vehicle_id)
-	get_node(ROWS+"/Hood").visible=section==1 and GameSettings.vehicle_id==11
-	get_node(ROWS+"/HoodLabel").visible=section==1 and GameSettings.vehicle_id==11
-	if GameSettings.vehicle_id==11:
-		for key in ["FrontBumper","RearBumper","SideSkirts"]:
-			var select:OptionButton=get_node(ROWS+"/"+key)
-			for i in range(3):select.set_item_text(i,["Original","Stock replacement","Aero replacement"][i])
-		for i in range(4):_wheels.set_item_text(i,["Meshy stock / silver","Meshy sport / silver","Meshy stock / dark","Meshy sport / dark"][i])
-	else:
-		for key in ["FrontBumper","RearBumper","SideSkirts"]:
-			for i in range(3):get_node(ROWS+"/"+key).set_item_text(i,["Street","Aero","Widebody"][i])
-		for i in range(4):_wheels.set_item_text(i,["Multi-spoke","Sport spokes","Deep dish","Classic spokes"][i])
+	get_node(ROWS+"/Hood").visible=section==1
+	get_node(ROWS+"/HoodLabel").visible=section==1
+	for key in ["FrontBumper","RearBumper"]:
+		for i in range(3):get_node(ROWS+"/"+key).set_item_text(i,preload("res://vehicles/vehicle_catalog.gd").BUMPERS[i])
+	for i in range(3):get_node(ROWS+"/SideSkirts").set_item_text(i,preload("res://vehicles/vehicle_catalog.gd").SKIRTS[i])
+	for i in range(preload("res://vehicles/vehicle_catalog.gd").WHEELS.size()):_wheels.set_item_text(i,preload("res://vehicles/vehicle_catalog.gd").WHEELS[i])
 	get_node(ROWS+"/SpoilerFinish").disabled=not custom or GameSettings.car_spoiler==0
-	get_node(ROWS+"/BodyLabel").text="KIT PRESET" if GameSettings.vehicle_id==11 else "KIT PRESET / UPPER BODY"
-	if not custom and section>0: get_node(ROWS+"/Description").text="Original pack body, wheels and finish. Visual alterations are disabled for these cars."
-	if GameSettings.vehicle_id==5 and section==2: get_node(ROWS+"/Description").text="Six paint finishes. Factory bodywork, wheels and spoiler."
+	get_node(ROWS+"/BodyLabel").text="KIT PRESET"
 	$Frame/Stack/Content/Options.set_deferred("scroll_vertical", 0)
 
 

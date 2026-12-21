@@ -15,7 +15,7 @@ const BRAND_DETAILS := [["Balanced acceleration and speed.", "Stronger launch; l
 
 var unit_system: Units = Units.US
 var settings_path: String = SETTINGS_PATH
-var vehicle_id: int = 5
+var vehicle_id: int = 0
 var car_hood: int = 0
 var car_body: int = 0
 var car_wheels: int = 0
@@ -41,14 +41,10 @@ func _ready() -> void:
 		var saved_units: Variant = config.get_value("display", "units", Units.US)
 		if saved_units is int and saved_units in [Units.US, Units.METRIC]:
 			unit_system = saved_units
-		vehicle_id = _load_choice(config, "vehicle_id", 12, 5)
-		# One-time replacement of the old prototype default; its custom parts stay saved.
-		if int(config.get_value("car","city_art_revision",0))<1 and vehicle_id==11 and preload("res://vehicles/vehicle_catalog.gd").available(5):
-			vehicle_id = 5
-			config.set_value("car","vehicle_id",vehicle_id); config.set_value("car","city_art_revision",1); config.save(settings_path)
+		vehicle_id = _load_choice(config, "vehicle_id", 4, 0)
 		car_hood = _load_choice(config, "hood", 3)
 		car_body = _load_choice(config, "body", 3)
-		car_wheels = _load_choice(config, "wheels", 4)
+		car_wheels = _load_choice(config, "wheels", 5)
 		car_paint = _load_choice(config, "paint", 6)
 		car_vinyl = _load_choice(config, "vinyl", 3)
 		car_vinyl_color = _load_choice(config, "vinyl_color", 3)
@@ -66,7 +62,7 @@ func _ready() -> void:
 
 
 func set_vehicle(value: int, persist: bool = true) -> Error:
-	if value<0 or value>11 or not preload("res://vehicles/vehicle_catalog.gd").available(value): return ERR_INVALID_PARAMETER
+	if not preload("res://vehicles/vehicle_catalog.gd").available(value): return ERR_INVALID_PARAMETER
 	vehicle_id=value
 	car_style_changed.emit()
 	return _save_preferences() if persist else OK
@@ -83,7 +79,7 @@ func set_unit_system(value: int, persist: bool = true) -> Error:
 
 
 func set_car_style(body: int, wheels: int, paint: int, persist: bool = true) -> Error:
-	if body < 0 or body >= 3 or wheels < 0 or wheels >= 4 or paint < 0 or paint >= 6:
+	if body < 0 or body >= 3 or wheels < 0 or wheels >= 5 or paint < 0 or paint >= 6:
 		return ERR_INVALID_PARAMETER
 	# Changing the kit applies its matching parts; paint/wheel edits preserve custom parts.
 	if car_body != body:
@@ -156,13 +152,14 @@ func set_performance(engine: int, brakes: int, tires: int, persist: bool = true)
 
 func performance_multipliers() -> Dictionary:
 	# Increasing tiers stay distinct; brands shift the emphasis within each tier.
-	var engine_speed: float=[1.0,1.08,1.18,1.30][engine_level]
-	var engine_pull: float=[1.0,1.20,1.48,1.82][engine_level]
+	var car: Dictionary = preload("res://vehicles/vehicle_catalog.gd").spec(vehicle_id)
+	var engine_speed: float=[1.0,1.07,1.15,1.24][engine_level]
+	var engine_pull: float=[1.0,1.16,1.36,1.58][engine_level]
 	return {
-		"top_speed": engine_speed + engine_level * [0.0,-0.015,0.015][engine_brand],
-		"acceleration": (engine_pull + engine_level * [0.0,0.05,-0.05][engine_brand]) * (1.0 + tires_level * [0.0,-0.005,0.005][tires_brand]),
+		"top_speed": (engine_speed + engine_level * [0.0,-0.012,0.012][engine_brand]) * float(car.speed),
+		"acceleration": (engine_pull + engine_level * [0.0,0.04,-0.04][engine_brand]) * (1.0 + tires_level * [0.0,-0.005,0.005][tires_brand]) * float(car.accel),
 		"braking": [1.0,1.10,1.20,1.30][brakes_level] + brakes_level * [0.0,0.015,-0.015][brakes_brand],
-		"grip": (1.0 + tires_level * [0.08,0.09,0.07][tires_brand]) * (1.0 + brakes_level * [0.0,-0.003,0.003][brakes_brand])
+		"grip": (1.0 + tires_level * [0.08,0.09,0.07][tires_brand]) * (1.0 + brakes_level * [0.0,-0.003,0.003][brakes_brand]) * float(car.grip)
 	}
 
 

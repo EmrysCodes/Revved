@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c4ts7jdyld3uv"]
 
 [ext_resource type="Script" uid="uid://cf2u5pay6fnqi" path="res://world/workshop/handbuilt_world.gd" id="1_uxkm4"]
-[ext_resource type="Texture2D" uid="uid://d3erac2im4yp4" path="res://assets/licensed/modern_city_architecture/grass_albedo.jpg" id="2_d1hqd"]
+[ext_resource type="Texture2D" uid="uid://d3erac2im4yp4" path="res://assets/city/quaternius_downtown/textures/T_Dirt_BaseColor.png" id="2_d1hqd"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b5oh3"]
 albedo_color = Color(0.4117647, 0.4509804, 0.3529412, 1)

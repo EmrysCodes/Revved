@@ -160,7 +160,7 @@ func _create_set(chapter:int)->void:
 	var viewport:=SubViewport.new();container.add_child(viewport);viewport.own_world_3d=true;viewport.msaa_3d=Viewport.MSAA_2X
 	var world:=Node3D.new();viewport.add_child(world)
 	var env:=WorldEnvironment.new();world.add_child(env);env.environment=Environment.new();env.environment.background_mode=Environment.BG_COLOR;env.environment.background_color=Color("080f1d");env.environment.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR;env.environment.ambient_light_energy=.35
-	var car:Node3D=load("res://vehicles/s64_compact_visual.tscn").instantiate();world.add_child(car)
+	var car:Node3D=load("res://vehicles/revved_visual.tscn").instantiate();world.add_child(car)
 	camera=Camera3D.new();world.add_child(camera);camera.position=Vector3(6,2.8,-7);camera.current=true;camera.fov=48
 	var platform:=MeshInstance3D.new();world.add_child(platform);var disk:=CylinderMesh.new();disk.height=.12;disk.top_radius=3.6;disk.bottom_radius=3.6;platform.mesh=disk;platform.position.y=-.12
 	preload("res://ui/front_end/night_showroom.gd").decorate(world,car,platform,camera,env.environment)
@@ -168,6 +168,6 @@ func _create_set(chapter:int)->void:
 	var wall_mat:=StandardMaterial3D.new();wall_mat.albedo_color=Color("192632");wall_mat.roughness=.6
 	for x:float in [-5.0,5.0]:
 		var column:=MeshInstance3D.new();world.add_child(column);var mesh:=BoxMesh.new();mesh.size=Vector3(.65,5,.65);column.mesh=mesh;column.position=Vector3(x,2.2,4);column.material_override=wall_mat
-	var sign:=Label3D.new();world.add_child(sign);sign.text="VOSS MOTOR WORKS" if chapter==0 else "LAKE GHOSTS / AFTER DARK";sign.position=Vector3(0,3.3,4);sign.rotation.y=PI;sign.font_size=72;sign.pixel_size=.008;sign.modulate=STYLE.GOLD if chapter==0 else STYLE.CYAN;sign.no_depth_test=false
+	var sign:=Label3D.new();world.add_child(sign);sign.text="VOSS MOTOR WORKS" if chapter==0 else "RIVER GHOSTS / AFTER DARK";sign.position=Vector3(0,3.3,4);sign.rotation.y=PI;sign.font_size=72;sign.pixel_size=.008;sign.modulate=STYLE.GOLD if chapter==0 else STYLE.CYAN;sign.no_depth_test=false
 	var lamp:=OmniLight3D.new();world.add_child(lamp);lamp.position=Vector3(-2,2,-3);lamp.omni_range=14;lamp.light_energy=3;lamp.light_color=STYLE.GOLD if chapter==0 else STYLE.CYAN
 	var fill:=OmniLight3D.new();world.add_child(fill);fill.position=Vector3(3,2,1);fill.omni_range=12;fill.light_energy=2.2;fill.light_color=Color("a9cbee")

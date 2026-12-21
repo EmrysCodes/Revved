@@ -15,9 +15,9 @@ var chapter_filter:=-1
 var route_cache:Dictionary={}
 var water_rings:Array=[]
 var water_polygons:Array[Dictionary]=[]
-var map_size:=Vector2(11500,22000)
-var map_center:=Vector2(1800,0)
-var center:=Vector2(-400,-300)
+var map_size:=Vector2(4600,4000)
+var map_center:=Vector2(0,0)
+var center:=Vector2(-200,80)
 func _ready() -> void:
 	clip_contents=true;mouse_default_cursor_shape=Control.CURSOR_DRAG
 	var data:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://ui/legacy/city_map.json"))
@@ -35,7 +35,7 @@ func _ready() -> void:
 		if polygon.size()>3 and polygon[0].is_equal_approx(polygon[-1]):polygon.remove_at(polygon.size()-1)
 		var triangles:=Geometry2D.triangulate_polygon(polygon)
 		if not triangles.is_empty():water_polygons.append({"points":polygon,"triangles":triangles,"hole":ring.hole})
-	zoom=5.0
+	zoom=1.15
 	for index in range(EVENTS.size()):
 		var marker:=Button.new();add_child(marker);markers.append(marker);marker.custom_minimum_size=Vector2(32,32);marker.add_theme_font_size_override("font_size",14)
 		marker.pressed.connect(func():event_selected.emit(index))
@@ -74,8 +74,8 @@ func refresh() -> void:
 func reset_view() -> void:
 	zoom=1;center=map_center;pan=Vector2.ZERO;chapter_filter=-1;refresh()
 func focus_chapter(chapter:int) -> void:
-	chapter_filter=chapter;zoom=5.0 if chapter==0 else 2.2;pan=Vector2.ZERO
-	center=Vector2(-400,-300) if chapter==0 else Vector2(0,5800);refresh()
+	chapter_filter=chapter;zoom=1.35 if chapter==0 else 1.8;pan=Vector2.ZERO
+	center=Vector2(-400,150) if chapter==0 else Vector2(1430,300);refresh()
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO,size),Color("0c202b"))
 	for x in range(0,int(size.x),55):draw_line(Vector2(x,0),Vector2(x,size.y),Color("17313c"))

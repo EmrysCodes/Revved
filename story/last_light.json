@@ -52,7 +52,7 @@
         },
         {
           "speaker": "quinn",
-          "text": "Plattsburgh after dark. The river, the city, the coast. Eighteen chances to make a name.",
+          "text": "Hartford after dark. The river, the city, the east bank. Eighteen chances to make a name.",
           "audio": "res://assets/audio/story/prologue_02.wav"
         },
         {
@@ -108,7 +108,7 @@
       "lines": [
         {
           "speaker": "quinn",
-          "text": "Margaret Street is awake now. Everybody heard about your first run.",
+          "text": "Pearl Street is awake now. Everybody heard about your first run.",
           "audio": "res://assets/audio/story/pearl_dash_before_00.wav"
         },
         {
@@ -174,7 +174,7 @@
         },
         {
           "speaker": "quinn",
-          "text": "Inez called from the coast. Apparently your quiet little run was not so quiet.",
+          "text": "Inez called from the east bank. Apparently your quiet little run was not so quiet.",
           "audio": "res://assets/audio/story/bushnell_clock_after_01.wav"
         }
       ]
@@ -186,7 +186,7 @@
       "lines": [
         {
           "speaker": "mara",
-          "text": "North Country Collective is not a sponsor. It is the people who keep these cars running.",
+          "text": "Capitol Collective is not a sponsor. It is the people who keep these cars running.",
           "audio": "res://assets/audio/story/asylum_circuit_before_00.wav"
         },
         {
@@ -235,7 +235,7 @@
         },
         {
           "speaker": "quinn",
-          "text": "Leave the paperwork here. We have a Saranac run to win.",
+          "text": "Leave the paperwork here. We have a riverfront run to win.",
           "audio": "res://assets/audio/story/columbus_sprint_before_02.wav"
         }
       ]
@@ -413,7 +413,7 @@
         },
         {
           "speaker": "jade",
-          "text": "The coast does not owe you the same welcome. We will talk again.",
+          "text": "The east bank does not owe you the same welcome. We will talk again.",
           "audio": "res://assets/audio/story/capitol_crown_after_02.wav"
         }
       ]
@@ -425,7 +425,7 @@
       "lines": [
         {
           "speaker": "inez",
-          "text": "The coast opens up. So do your mistakes. Fast roads ask for patience.",
+          "text": "The bridge opens up. So do your mistakes. Fast roads ask for patience.",
           "audio": "res://assets/audio/story/founders_entry_before_00.wav"
         },
         {
@@ -447,7 +447,7 @@
       "lines": [
         {
           "speaker": "inez",
-          "text": "Good introduction. The Lake Ghosts will give you a fair run.",
+          "text": "Good introduction. The River Ghosts will give you a fair run.",
           "audio": "res://assets/audio/story/founders_entry_after_00.wav"
         },
         {
@@ -464,7 +464,7 @@
       "lines": [
         {
           "speaker": "inez",
-          "text": "Lake Ghosts started with three cars and a toolbox. We race so everybody gets another night on the road.",
+          "text": "River Ghosts started with three cars and a toolbox. We race so everybody gets another night on the road.",
           "audio": "res://assets/audio/story/pitkin_dash_before_00.wav"
         },
         {
@@ -474,7 +474,7 @@
         },
         {
           "speaker": "inez",
-          "text": "It should. Mara taught me that part. Show the coast the same respect you showed downtown.",
+          "text": "It should. Mara taught me that part. Show the east bank the same respect you showed downtown.",
           "audio": "res://assets/audio/story/pitkin_dash_before_02.wav"
         }
       ]
@@ -513,7 +513,7 @@
         },
         {
           "speaker": "inez",
-          "text": "They told us different stories. Beat the coastal clock. Then we stop letting them tell this one.",
+          "text": "They told us different stories. Beat the Founders clock. Then we stop letting them tell this one.",
           "audio": "res://assets/audio/story/river_clock_before_02.wav"
         }
       ]
@@ -547,7 +547,7 @@
         },
         {
           "speaker": "inez",
-          "text": "The Midnight circuit will show the coast we are working together.",
+          "text": "Main Street Midnight will show the east bank we are working together.",
           "audio": "res://assets/audio/story/main_street_circuit_before_01.wav"
         },
         {
@@ -569,7 +569,7 @@
         },
         {
           "speaker": "quinn",
-          "text": "Then why not put on our own final? City to coast. Everybody welcome.",
+          "text": "Then why not put on our own final? Both banks. Everybody welcome.",
           "audio": "res://assets/audio/story/main_street_circuit_after_01.wav"
         }
       ]
@@ -630,7 +630,7 @@
         },
         {
           "speaker": "mara",
-          "text": "This is your line, {driver}. Race Lake Road Rush. Let the finish be your answer.",
+          "text": "This is your line, {driver}. Race Silver Lane Rush. Let the finish be your answer.",
           "audio": "res://assets/audio/story/silver_lane_rush_before_02.wav"
         }
       ]
@@ -664,7 +664,7 @@
         },
         {
           "speaker": "mara",
-          "text": "Three coastal laps. Keep something in reserve. A fast first lap means nothing if you never finish.",
+          "text": "Three eastside laps. Keep something in reserve. A fast first lap means nothing if you never finish.",
           "audio": "res://assets/audio/story/eastside_endurance_before_01.wav"
         },
         {
@@ -725,7 +725,7 @@
         },
         {
           "speaker": "quinn",
-          "text": "City to Coast is on. Everybody is coming. Let us give them a night worth remembering.",
+          "text": "The two-bank final is on. Everybody is coming. Let us give them a night worth remembering.",
           "audio": "res://assets/audio/story/river_duel_after_01.wav"
         }
       ]
@@ -742,7 +742,7 @@
         },
         {
           "speaker": "mara",
-          "text": "Then welcome to the grid. Downtown to Valcour. One road, one finish.",
+          "text": "Then welcome to the grid. Downtown to Founders. One road, one finish.",
           "audio": "res://assets/audio/story/eastside_crown_before_01.wav"
         },
         {
@@ -801,7 +801,7 @@
         },
         {
           "speaker": "inez",
-          "text": "Tonight, take the coast road. No clock. No target. Just drive.",
+          "text": "Tonight, take the river road. No clock. No target. Just drive.",
           "audio": "res://assets/audio/story/epilogue_02.wav"
         },
         {

@@ -213,7 +213,7 @@ func record_finish(place: int,recoveries:=0,event_id:="",seconds:=0.0,successful
 		var payout:int=roundi(float(item.cash)*(1.0 if first_win else (.35 if successful and place==1 else .12)))
 		credits+=payout
 		last_award+="\n+%s CR%s"%[str(payout)," / FIRST WIN" if first_win else ""]
-		if first_win and event_id=="capitol_crown":last_award+="\nVALCOUR / CHAMPLAIN COAST UNLOCKED"
+		if first_win and event_id=="capitol_crown":last_award+="\nEASTSIDE / FOUNDERS UNLOCKED"
 		if first_win and event_id=="eastside_crown" and CAMPAIGN.complete(event_results):last_award+="\nLAST LIGHT / STREET LEGACY COMPLETE"
 		elif first_win:
 			var next_id:=CAMPAIGN.next_event(event_results)

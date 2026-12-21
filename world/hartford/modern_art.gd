@@ -28,7 +28,7 @@ func _ready() -> void:
 		var node := city.get_node_or_null("Landmarks/"+title)
 		if node:
 			for visual: MeshInstance3D in node.find_children("*","MeshInstance3D",true,false): visual.hide()
-	var palette: Texture2D = load("res://assets/traffic/kenney/Textures/colormap.png")
+	var palette: Texture2D = null
 	for visual in city.find_children("*","GeometryInstance3D",true,false):
 		var mesh: Mesh = visual.mesh if visual is MeshInstance3D else (visual.multimesh.mesh if visual is MultiMeshInstance3D and visual.multimesh else null)
 		if not mesh: continue
